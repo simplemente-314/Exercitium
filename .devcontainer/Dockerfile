@@ -1,4 +1,4 @@
-FROM haskell:9.8-bookworm
+FROM haskell:9.10-slim-bookworm
 
 # Dependencias del sistema para paquetes Haskell comunes
 RUN apt-get update && apt-get install -y --no-install-recommends \
