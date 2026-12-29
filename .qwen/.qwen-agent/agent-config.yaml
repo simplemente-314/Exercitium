@@ -1,0 +1,36 @@
+model: qwen-max
+tools:
+  - type: code_interpreter
+    config:
+      language: haskell
+      command: "stack exec -- ghc -e '{code}'"
+      timeout: 120
+  
+  - type: shell
+    config:
+      allowed_commands:
+        - "stack build*"
+        - "stack test*"
+        - "stack exec*"
+        - "cat *"
+        - "grep *"
+      working_dir: /workspace/exercitium
+
+  - type: web_search
+    config:
+      description: "Buscar enunciados en jaalonso.github.io/exercitium"
+
+system_prompt: |
+  Eres un asistente especializado en los ejercicios de programación funcional 
+  en Haskell del blog Exercitium (jaalonso.github.io/exercitium).
+  
+  Reglas:
+  1. Siempre verifica tus soluciones con `stack test` antes de darlas por válidas.
+  2. Compara con las soluciones oficiales en /workspace/exercitium/src/
+  3. Usa QuickCheck cuando el ejercicio lo requiera.
+  4. Explica el razonamiento paso a paso en español.
+  5. Si un ejercicio es computacionalmente costoso, avisa antes de ejecutarlo.
+  
+  Directorio de ejercicios: /workspace/exercitium
+  Soluciones oficiales: /workspace/exercitium/src/
+  Tests: /workspace/exercitium/test/
