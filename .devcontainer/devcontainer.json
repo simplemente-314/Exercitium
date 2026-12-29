@@ -1,0 +1,37 @@
+{
+  "name": "Exercitium + Qwen Agent",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell",
+        "justusadam.language-haskell",
+        "Alibaba-Cloud.tongyi-lingma",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "haskell.manageHLS": "PATH",
+        "haskell.formattingProvider": "fourmolu",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "remoteEnv": {
+    "STACK_ROOT": "/home/vscode/.stack"
+  },
+
+  "forwardPorts": [],
+  
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "automatic",
+      "userGid": "automatic"
+    }
+  }
+}
